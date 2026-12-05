@@ -37,6 +37,8 @@
   .page{max-width:620px;margin:0 auto;padding:80px 24px 96px}
   h1{margin:0;font-size:32px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
   .sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .stat{margin:14px 0 0;color:var(--muted);font-size:14px}
+  .stat strong{color:var(--ink);font-weight:600}
   p{margin:0}
   .lead{margin-top:44px;color:var(--body)}
   .lead + p{margin-top:20px;color:var(--body)}
@@ -58,6 +60,7 @@
   <header>
     <h1>77</h1>
     <p class="sub">Software engineer · <a href="https://github.com/itaffected" target="_blank" rel="noopener">@itaffected</a></p>
+    <p class="stat"><strong id="contributions">1,013</strong> contributions in the last year</p>
   </header>
 
   <p class="lead">I build large, closed-source products end to end — mostly Go and TypeScript, from the backend and APIs to the interface. The code is private, so I can't show it, but they are real products I've built and run, not demos.</p>
@@ -66,5 +69,15 @@
 
   <p class="contact"><a href="mailto:itaffectedtho@gmail.com">itaffectedtho@gmail.com</a><br><a href="https://github.com/itaffected" target="_blank" rel="noopener">github.com/itaffected</a></p>
 </main>
+<script>
+  fetch('stats.json', { cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (data && typeof data.contributions === 'number') {
+        document.getElementById('contributions').textContent = data.contributions.toLocaleString('en-US');
+      }
+    })
+    .catch(function () {});
+</script>
 </body>
 </html>
